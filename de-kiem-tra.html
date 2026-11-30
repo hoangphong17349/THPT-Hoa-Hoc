@@ -60,9 +60,9 @@ const EXAM = {
   subject: "Hóa học",
   grade: "Lớp 12",
   topics: ["đại cương polime", "cao su – tơ sợi"],
-  minutes: 20,           // thời gian làm trọn bộ đề (phút)
+  minutes: 45,           // thời gian làm trọn bộ đề (phút)
   // randomCount: 10,    // (tuỳ chọn) số câu mỗi lượt ở chế độ ngẫu nhiên, mặc định 10
-  // pickMax: 20,        // (tuỳ chọn) số câu tối đa ở chế độ tự chọn, mặc định 20
+  pickMax: 44,           // (tuỳ chọn) số câu tối đa ở chế độ tự chọn, mặc định 20
 
   // ---- Các phần thi ----
   // id: mã phần (các câu hỏi bên dưới trỏ về đây bằng "sec")
@@ -84,7 +84,7 @@ const EXAM = {
     { sec: "I", q: "Loại tơ nào sau đây thường dùng để dệt vải may quần áo ấm hoặc bện thành sợi \"len\" dệt áo rét?", opts: ["tơ capron", "tơ nilon 6-6", "tơ lapsan", "tơ nitron"], ans: "D" },
     { sec: "I", q: "Tơ nilon 6-6 là:", opts: ["hexancloroclohexan", "poliamit của axit epsilon-aminocaproic", "poliamit của axit adipic và hexametylenđiamin", "polieste của axit adipic và etylen glycol"], ans: "C" },
     { sec: "I", q: "Dùng polivinyl axetat có thể làm được vật liệu nào sau đây?", opts: ["chất dẻo", "cao su", "tơ", "keo dán"], ans: "D" },
-    { sec: "I", q: "Trong các polime sau: tơ tằm, sợi bông, len, tơ enang, tơ visco, tơ nilon 6-6, tơ axetat. Loại tơ có nguồn gốc xenlulozơ là:", opts: ["sợi bông, len, tơ axetat, tơ visco", "tơ tằm, sợi bông, nilon 6-6", "sợi bông, len, nilon 6-6", "tơ visco, nilon 6-6, tơ axetat"], ans: "A" },
+    { sec: "I", q: "Trong các polime sau: tơ tằm, sợi bông, len, tơ enang, tơ visco, tơ nilon 6-6, tơ axetat. Loại tơ có nguồn gốc xenlulozơ là:", opts: ["sợi bông, tơ axetat, tơ visco", "tơ tằm, sợi bông, nilon 6-6", "sợi bông, nilon 6-6", "tơ visco, nilon 6-6, tơ axetat"], ans: "A" },
     { sec: "I", q: "Phản ứng trùng hợp là phản ứng:", opts: ["cộng hợp liên tiếp phân tử nhỏ (monome) giống nhau thành một phân tử lớn (polime)", "cộng hợp liên tiếp phân tử nhỏ (monome) giống nhau thành một phân tử lớn (polime) và giải phóng phân tử nhỏ", "cộng hợp liên tiếp phân tử nhỏ (monome) thành một phân tử lớn (polime) và giải phóng phân tử nhỏ", "cộng hợp liên tiếp phân tử nhỏ (monome) giống nhau hoặc gần giống nhau thành một phân tử lớn (polime)"], ans: "D" },
     { sec: "I", q: "Chất nào sau đây tạo phản ứng trùng ngưng?", opts: ["ancol etylic và hexametylenđiamin", "axit amino enantoic", "axit stearic và etylen glycol", "axit oleic và glixerol"], ans: "B" },
     { sec: "I", q: "Tơ sợi axetat được sản xuất từ:", opts: ["visco", "vinyl axetat", "axeton", "este của xenlulozơ và axit axetic"], ans: "D" },
@@ -96,7 +96,31 @@ const EXAM = {
     { sec: "I", q: "Hợp chất có CTCT là: [-O-(CH2)2-OOC-C6H4-CO-]n có tên là:", opts: ["tơ enang", "tơ nilon", "tơ capron", "tơ lapsan"], ans: "D" },
     { sec: "I", q: "Tơ visco thuộc loại:", opts: ["tơ thiên nhiên có nguồn gốc thực vật", "tơ tổng hợp", "tơ thiên nhiên có nguồn gốc động vật", "tơ nhân tạo"], ans: "D" },
     { sec: "I", q: "Chất nào sau đây không là polime?", opts: ["tinh bột", "thủy tinh hữu cơ", "isopren", "xenlulozơ triaxetat"], ans: "C" },
-    { sec: "I", q: "Polime nào sau đây có dạng phân nhánh?", opts: ["poli(vinyl clorua)", "amilopectin", "polietylen", "poli(metyl metacrylat)"], ans: "B" }
+    { sec: "I", q: "Polime nào sau đây có dạng phân nhánh?", opts: ["poli(vinyl clorua)", "amilopectin", "polietylen", "poli(metyl metacrylat)"], ans: "B" },
+    { sec: "I", q: "Polime nào có thể tham gia phản ứng cộng hiđro?", opts: ["poli propen", "cao su buna", "polivinyl clorua", "nilon 6-6"], ans: "B" },
+    { sec: "I", q: "Polime nào có thể thủy phân trong dung dịch kiềm?", opts: ["tơ capron", "polistiren", "teflon", "poli(phenol fomanđehit)"], ans: "A" },
+    { sec: "I", q: "Polime nào vừa có thể cho phản ứng cộng với H2, vừa có thể bị thủy phân trong dung dịch bazơ?", opts: ["xenlulozơ trinitrat", "cao su buna-N", "cao su clopren", "thủy tinh hữu cơ"], ans: "B" },
+    { sec: "I", q: "Đặc điểm cấu tạo của monome tham gia phản ứng trùng ngưng là:", opts: ["phải có liên kết bội", "phải có 2 nhóm chức trở lên có thể cho ngưng tụ", "phải có nhóm -NH2", "phải có nhóm -OH"], ans: "B" },
+    { sec: "I", q: "Tìm phát biểu sai:", opts: ["tơ visco là tơ thiên nhiên", "tơ nilon 6-6 là tơ tổng hợp", "tơ hóa học gồm tơ nhân tạo và tơ tổng hợp", "tơ tằm là tơ thiên nhiên"], ans: "A" },
+    { sec: "I", q: "Tìm câu đúng:", opts: ["phân tử polime do nhiều mắt xích liên kết tạo nên", "monome và mắt xích trong phân tử polime chỉ là một", "sợi xenlulozơ có thể bị depolime hóa khi bị đun nóng", "cao su lưu hóa là polime thiên nhiên của isopren"], ans: "A" },
+    { sec: "I", q: "Polime nào có tính cách điện tốt, bền, làm ống dẫn nước, vải che mưa,...?", opts: ["cao su thiên nhiên", "polivinyl clorua", "polietylen", "thủy tinh hữu cơ"], ans: "B" },
+    { sec: "I", q: "Chỉ ra chất không phải là polime:", opts: ["amilozơ", "xenlulozơ", "thủy tinh hữu cơ", "lipit"], ans: "D" },
+    { sec: "I", q: "Cho: cao su buna, amilopectin, xenlulozơ, cao su clopren, tơ nilon, teflon. Có bao nhiêu polime thiên nhiên?", opts: ["1", "2", "3", "4"], ans: "B" },
+    { sec: "I", q: "Loại chất nào sau đây không phải là polime tổng hợp?", opts: ["teflon", "tơ capron", "tơ tằm", "tơ nilon"], ans: "C" },
+    { sec: "I", q: "Cho: poli(vinylclorua), xenlulozơ, amilozơ, amilopectin. Có bao nhiêu polime có cấu trúc mạch thẳng?", opts: ["1", "2", "3", "4"], ans: "C" },
+    { sec: "I", q: "Polime nào có cấu trúc dạng phân nhánh?", opts: ["xenlulozơ", "amilopectin", "cao su lưu hóa", "cả A, B, C"], ans: "B" },
+    { sec: "I", q: "Polime nào không tan trong mọi dung môi và bền vững nhất về mặt hóa học?", opts: ["PVC", "cao su lưu hóa", "teflon", "tơ nilon"], ans: "C" },
+    { sec: "I", q: "Polime không có nhiệt độ nóng chảy do:", opts: ["polime có phân tử khối lớn", "polime có lực liên kết giữa các phân tử lớn", "polime là hỗn hợp nhiều phân tử có phân tử khối lớn", "cả A, B, C"], ans: "C" },
+    { sec: "I", q: "Polime nào có thể tham gia phản ứng cộng?", opts: ["polietilen", "cao su tự nhiên", "teflon", "thủy tinh hữu cơ"], ans: "B" },
+    { sec: "I", q: "Polime nào được tổng hợp từ phản ứng trùng hợp?", opts: ["cao su lưu hóa", "cao su buna", "tơ nilon", "cả A, B, C"], ans: "B" },
+    { sec: "I", q: "Polime nào được tổng hợp từ phản ứng trùng hợp?", opts: ["tơ tằm", "tơ capron", "tơ nilon", "cả A, B, C"], ans: "B" },
+    { sec: "I", q: "Để tiết kiệm polime, tăng đặc tính của chất dẻo, người ta cho vào:", opts: ["chất hóa dẻo", "chất độn", "chất phụ gia", "polime thiên nhiên"], ans: "B" },
+    { sec: "I", q: "Thành phần chính của nhựa bakelit là:", opts: ["polistiren", "poli(vinyl clorua)", "nhựa phenol fomanđehit", "poli(metyl metacrylat)"], ans: "C" },
+    { sec: "I", q: "Những polime thiên nhiên hoặc tổng hợp kéo thành sợi dài, mảnh gọi là:", opts: ["chất dẻo", "cao su", "tơ", "sợi"], ans: "C" },
+    { sec: "I", q: "Polime có phản ứng:", opts: ["phân cắt mạch", "giữ nguyên mạch", "phát triển mạch", "cả A, B, C"], ans: "D" },
+    { sec: "I", q: "Tơ nitron thuộc loại tơ:", opts: ["poliamit", "polieste", "vinylic", "thiên nhiên"], ans: "C" },
+    { sec: "I", q: "Dãy gồm các polime đều tác dụng với dung dịch NaOH đun nóng:", opts: ["tinh bột, tơ tằm, poli(vinyl axetat)", "tơ capron, poli(vinyl axetat)", "poli(vinyl axetat), xenlulozơ, tơ nilon 6-6", "tơ clorin, poli(metyl metacrylat), polietilen"], ans: "B" },
+    { sec: "I", q: "Polime X có công thức (-NH-(CH2)5-CO-)n. Phát biểu không đúng:", opts: ["X thuộc poliamit", "X có thể kéo sợi", "X chỉ được tạo ra từ phản ứng trùng ngưng", "phần trăm khối lượng C trong X không thay đổi"], ans: "C" }
   ]
 };
 </script>
