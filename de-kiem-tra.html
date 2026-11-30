@@ -41,7 +41,7 @@
     <ol>
       <li>Mở file này bằng trình soạn thảo, sửa khối <code>const EXAM = { ... }</code> ngay bên dưới.</li>
       <li>Mỗi câu hỏi nằm trên một dòng; <code>ans</code> là chữ cái của đáp án đúng ("A", "B", "C" hoặc "D").</li>
-      <li>Số thứ tự câu tự đánh theo vị trí, không cần gõ "Question 1." vào nội dung.</li>
+      <li>Số thứ tự câu tự đánh theo vị trí, không cần gõ "Câu 1." vào nội dung.</li>
       <li>Chỉ viết chữ thường, đừng chèn thẻ HTML hay ký tự &lt; &gt; vào nội dung.</li>
       <li>Lưu file rồi mở lại trang này: ô bên dưới báo xanh là đề hợp lệ, báo đỏ sẽ chỉ rõ câu nào sai.</li>
     </ol>
@@ -57,10 +57,10 @@
 <script id="exam-data">
 const EXAM = {
   // ---- Thông tin chung (hiện ở trang chủ và đầu các trang làm bài) ----
-  subject: "Tiếng Anh",
-  grade: "Lớp 11",
-  topics: ["ngữ pháp", "từ vựng"],
-  minutes: 12,           // thời gian làm trọn bộ đề (phút)
+  subject: "Hóa học",
+  grade: "Lớp 12",
+  topics: ["đại cương polime", "cao su – tơ sợi"],
+  minutes: 20,           // thời gian làm trọn bộ đề (phút)
   // randomCount: 10,    // (tuỳ chọn) số câu mỗi lượt ở chế độ ngẫu nhiên, mặc định 10
   // pickMax: 20,        // (tuỳ chọn) số câu tối đa ở chế độ tự chọn, mặc định 20
 
@@ -69,58 +69,34 @@ const EXAM = {
   // label: tên ngắn hiện ở thanh tiến độ | hint: gợi ý thêm sau đề (có thể để "")
   // instruction: dòng yêu cầu hiện ở đầu phần trong trang làm toàn bộ
   sections: [
-    { id: "I",  label: "Phần I – Ngữ pháp", hint: "",
-      instruction: "I. Chọn đáp án đúng nhất để hoàn thành câu." },
-    { id: "II", label: "Phần II – Từ vựng", hint: "",
-      instruction: "II. Chọn đáp án đúng nhất để hoàn thành câu." }
+    { id: "I",  label: "Phần I – Polime, cao su, tơ sợi", hint: "",
+      instruction: "I. Chọn đáp án đúng nhất trong các câu sau." }
   ],
 
-  // ---- Câu hỏi: mỗi câu một dòng, số thứ tự (Question 1, 2, ...) tự đánh theo thứ tự ----
+  // ---- Câu hỏi: mỗi câu một dòng, số thứ tự (Câu 1, 2, ...) tự đánh theo thứ tự ----
   // sec: mã phần | q: nội dung câu (có thể để "") | opts: các đáp án | ans: chữ cái đáp án đúng
   questions: [
-    // ===== PHẦN I – NGỮ PHÁP =====
-    { sec: "I", q: "Urbanization ______ significantly in many developing countries over the past two decades.", opts: ["has increased", "increased", "increases", "is increasing"], ans: "A" },  //  1
-    { sec: "I", q: "My family ______ in this bustling metropolitan city since I was a little child.", opts: ["live", "has lived", "lived", "are living"], ans: "B" },  //  2
-    { sec: "I", q: "How many modern infrastructure projects ______ the local authorities ______ so far?", opts: ["did / launch", "do / launch", "have / launched", "will / launch"], ans: "C" },  //  3
-    { sec: "I", q: "The city council ______ a series of measures to reduce traffic congestion yet.", opts: ["hasn’t implemented", "haven’t implemented", "didn’t implement", "hasn’t implementing"], ans: "A" },  //  4
-    { sec: "I", q: "This is the first time I ______ such an impressive high-rise building in downtown.", opts: ["see", "saw", "have seen", "had seen"], ans: "C" },  //  5
-    { sec: "I", q: "Scientists ______ numerous studies on the negative impacts of urban sprawl on local ecosystems so far.", opts: ["conduct", "has conducted", "have conducted", "conducted"], ans: "C" },  //  6
-    { sec: "I", q: "Mr. Pike ______ as an urban planner for twenty-five years before he retires next month.", opts: ["has worked", "worked", "works", "is working"], ans: "A" },  //  7
-    { sec: "I", q: "Rural-urban migration ______ a major social issue in our country over the last few years.", opts: ["becomes", "became", "has become", "is becoming"], ans: "C" },  //  8
-    { sec: "I", q: "Look at those huge cranes! The construction workers ______ the foundation of the new shopping mall.", opts: ["have just finished", "just finish", "finished", "are finishing"], ans: "A" },  //  9
-    { sec: "I", q: "She ______ her hometown for a modern apartment in the capital city since last summer.", opts: ["leaves", "left", "has left", "had left"], ans: "C" },  // 10
-    { sec: "I", q: "We ______ any problems with public transportation services since the new metro line opened.", opts: ["don’t have", "haven’t had", "didn’t have", "won’t have"], ans: "B" },  // 11
-    { sec: "I", q: "______ you ever ______ to an overcrowded megacity like Tokyo or Bangkok?", opts: ["Do / go", "Did / go", "Have / been", "Were / been"], ans: "C" },  // 12
-    { sec: "I", q: "The government ______ significant progress in improving sanitation systems in slums recently.", opts: ["makes", "made", "has made", "is making"], ans: "C" },  // 13
-    { sec: "I", q: "Overpopulation ______ severe housing shortages in many urban areas up to now.", opts: ["causes", "caused", "has caused", "is causing"], ans: "C" },  // 14
-    { sec: "I", q: "My uncle ______ from a small rural village to a bustling city to find a better job.", opts: ["moves", "has moved", "moving", "move"], ans: "B" },  // 15
-    { sec: "I", q: "Many historical buildings in our city ______ down to make way for modern skyscrapers recently.", opts: ["have been torn", "were torn", "are torn", "had been torn"], ans: "A" },  // 16
-    { sec: "I", q: "How long ______ you ______ in this densely populated neighborhood, Nam?", opts: ["do / live", "did / live", "have / lived", "are / living"], ans: "C" },  // 17
-    { sec: "I", q: "The number of urban dwellers ______ sharply over the past decade due to better job opportunities.", opts: ["rises", "rose", "has risen", "is rising"], ans: "C" },  // 18
-    { sec: "I", q: "We ______ all the preparations for the class presentation on urbanisation yet.", opts: ["haven’t finished", "hasn’t finished", "didn’t finish", "don’t finish"], ans: "A" },  // 19
-    { sec: "I", q: "It is the most modern public transport system that I ______ ever ______.", opts: ["have / experienced", "had / experienced", "experience", "experienced"], ans: "A" },  // 20
-    { sec: "I", q: "Industrial zones ______ thousands of migrant workers from rural areas over the past few years.", opts: ["attract", "attracted", "have attracted", "are attracting"], ans: "C" },  // 21
-    { sec: "I", q: "The local authorities ______ any effective solutions to solve the traffic jam problem yet.", opts: ["don’t find", "didn’t find", "haven’t found", "hasn’t found"], ans: "C" },  // 22
-    { sec: "I", q: "My parents ______ in this urban area since they got married in 2005.", opts: ["live", "lived", "have lived", "are living"], ans: "C" },  // 23
-    { sec: "I", q: "______ the city planners ______ the new urban development master plan yet?", opts: ["Did / announce", "Have / announced", "Do / announce", "Will / announce"], ans: "B" },  // 24
-    { sec: "I", q: "Many green spaces in the city center ______ into concrete parking lots over the last decade.", opts: ["are turned", "turned", "have been turned", "were turning"], ans: "C" },  // 25
-    { sec: "I", q: "She ______ three articles about sustainable urban development this month.", opts: ["writes", "wrote", "has written", "is writing"], ans: "C" },  // 26
-    { sec: "I", q: "Informal settlements ______ a major challenge for city administrators for decades.", opts: ["are", "were", "have been", "will be"], ans: "C" },  // 27
-    { sec: "I", q: "The cost of living in big cities ______ dramatically since the economic boom.", opts: ["increases", "increased", "has increased", "is increasing"], ans: "C" },  // 28
-    { sec: "I", q: "You ______ your project on urban migration yet, have you?", opts: ["finish", "finished", "have finished", "haven’t finished"], ans: "D" },  // 29
-    { sec: "I", q: "This is the second time our city ______ severe floods after heavy rains.", opts: ["experiences", "experienced", "has experienced", "had experienced"], ans: "C" },  // 30
-
-    // ===== PHẦN II – TỪ VỰNG =====
-    { sec: "II", q: "The rapid growth of cities often leads to the expansion of ______, where poor people live in temporary and poorly built houses.", opts: ["skyscrapers", "slums", "suburbs", "infrastructure"], ans: "B" },  // 31
-    { sec: "II", q: "Many people move from rural areas to big cities in search of better ______ opportunities and higher incomes.", opts: ["employment", "environment", "entertainment", "education"], ans: "A" },  // 32
-    { sec: "II", q: "Living in a(n) ______ area means you have easy access to modern facilities like hospitals, shopping malls, and cinemas.", opts: ["rural", "urban", "agricultural", "suburban"], ans: "B" },  // 33
-    { sec: "II", q: "The city is investing heavily in upgrading its public ______ systems, including buses, trains, and metro lines.", opts: ["infrastructure", "structure", "agriculture", "architecture"], ans: "A" },  // 34
-    { sec: "II", q: "Due to the massive influx of migrants, the city has become extremely ______ with traffic jams occurring every day.", opts: ["rural", "overcrowded", "spacious", "peaceful"], ans: "B" },  // 35
-    { sec: "II", q: "Many young professionals prefer living in high-rise ______ in the city center for convenience.", opts: ["buildings", "cottage", "farmhouse", "cabin"], ans: "A" },  // 36
-    { sec: "II", q: "The local government is trying to transform the city into a smart and ______ urban area with lots of green parks.", opts: ["sustainable", "industrial", "congested", "polluted"], ans: "A" },  // 37
-    { sec: "II", q: "Traffic ______ during rush hours is one of the most annoying problems for daily commuters in megacities.", opts: ["pollution", "congestion", "population", "migration"], ans: "B" },  // 38
-    { sec: "II", q: "People living in the ______ often enjoy a quieter lifestyle with cleaner air compared to city dwellers.", opts: ["metropolis", "downtown", "countryside", "capital"], ans: "C" },  // 39
-    { sec: "II", q: "Urban ______ refers to the uncontrolled spread of urban developments into neighboring rural areas.", opts: ["migration", "sprawl", "planning", "development"], ans: "B" },  // 40
+    // ===== PHẦN I – POLIME, CAO SU, TƠ SỢI =====
+    { sec: "I", q: "Hợp chất nào sau đây không thể tham gia phản ứng trùng hợp?", opts: ["axit aminoaxetic", "caprolactam", "metyl metacrylat", "buta-1,3-đien"], ans: "A" },
+    { sec: "I", q: "Hợp chất hoặc cặp hợp chất nào sau đây không thể tham gia phản ứng trùng ngưng?", opts: ["phenol và fomanđehit", "buta-1,3-đien và stiren", "axit adipic và hexametylenđiamin", "axit omega-aminocaproic"], ans: "B" },
+    { sec: "I", q: "Loại cao su nào sau đây là kết quả của phản ứng đồng trùng hợp?", opts: ["cao su buna", "cao su buna-N", "cao su isopren", "cao su clopren"], ans: "B" },
+    { sec: "I", q: "Polime nào sau đây thực tế không sử dụng làm chất dẻo?", opts: ["poli(metyl metacrylat)", "cao su buna", "poli(vinyl clorua)", "poli(phenol fomanđehit)"], ans: "B" },
+    { sec: "I", q: "Loại tơ nào sau đây thường dùng để dệt vải may quần áo ấm hoặc bện thành sợi \"len\" dệt áo rét?", opts: ["tơ capron", "tơ nilon 6-6", "tơ lapsan", "tơ nitron"], ans: "D" },
+    { sec: "I", q: "Tơ nilon 6-6 là:", opts: ["hexancloroclohexan", "poliamit của axit epsilon-aminocaproic", "poliamit của axit adipic và hexametylenđiamin", "polieste của axit adipic và etylen glycol"], ans: "C" },
+    { sec: "I", q: "Dùng polivinyl axetat có thể làm được vật liệu nào sau đây?", opts: ["chất dẻo", "cao su", "tơ", "keo dán"], ans: "D" },
+    { sec: "I", q: "Trong các polime sau: tơ tằm, sợi bông, len, tơ enang, tơ visco, tơ nilon 6-6, tơ axetat. Loại tơ có nguồn gốc xenlulozơ là:", opts: ["sợi bông, len, tơ axetat, tơ visco", "tơ tằm, sợi bông, nilon 6-6", "sợi bông, len, nilon 6-6", "tơ visco, nilon 6-6, tơ axetat"], ans: "A" },
+    { sec: "I", q: "Phản ứng trùng hợp là phản ứng:", opts: ["cộng hợp liên tiếp phân tử nhỏ (monome) giống nhau thành một phân tử lớn (polime)", "cộng hợp liên tiếp phân tử nhỏ (monome) giống nhau thành một phân tử lớn (polime) và giải phóng phân tử nhỏ", "cộng hợp liên tiếp phân tử nhỏ (monome) thành một phân tử lớn (polime) và giải phóng phân tử nhỏ", "cộng hợp liên tiếp phân tử nhỏ (monome) giống nhau hoặc gần giống nhau thành một phân tử lớn (polime)"], ans: "D" },
+    { sec: "I", q: "Chất nào sau đây tạo phản ứng trùng ngưng?", opts: ["ancol etylic và hexametylenđiamin", "axit amino enantoic", "axit stearic và etylen glycol", "axit oleic và glixerol"], ans: "B" },
+    { sec: "I", q: "Tơ sợi axetat được sản xuất từ:", opts: ["visco", "vinyl axetat", "axeton", "este của xenlulozơ và axit axetic"], ans: "D" },
+    { sec: "I", q: "Sự kết hợp các phân tử nhỏ (monome) thành phân tử lớn (polime) đồng thời có loại ra các phân tử nhỏ (như: nước, amoniac, hiđro clorua,...) được gọi là:", opts: ["sự peptit hóa", "sự polime hóa", "sự tổng hợp", "sự trùng ngưng"], ans: "D" },
+    { sec: "I", q: "Tơ enang được tổng hợp từ nguyên liệu nào sau đây?", opts: ["NH2-(CH2)3-COOH", "NH2-(CH2)4-COOH", "NH2-(CH2)5-COOH", "NH2-(CH2)6-COOH"], ans: "D" },
+    { sec: "I", q: "Khi phân tích polistiren ta được monome nào sau đây?", opts: ["C2H2", "CH3-CH=CH2", "C6H5-CH=CH2", "CH2=CH-CH=CH2"], ans: "C" },
+    { sec: "I", q: "Hợp chất có CTCT: [-NH-(CH2)5-CO-]n có tên là:", opts: ["tơ enang", "tơ capron", "tơ nilon", "tơ lapsan"], ans: "B" },
+    { sec: "I", q: "Hợp chất có CTCT là: [-NH-(CH2)6-NH-CO-(CH2)4-CO-]n có tên là:", opts: ["tơ enang", "tơ nilon 6-6", "tơ capron", "tơ lapsan"], ans: "B" },
+    { sec: "I", q: "Hợp chất có CTCT là: [-O-(CH2)2-OOC-C6H4-CO-]n có tên là:", opts: ["tơ enang", "tơ nilon", "tơ capron", "tơ lapsan"], ans: "D" },
+    { sec: "I", q: "Tơ visco thuộc loại:", opts: ["tơ thiên nhiên có nguồn gốc thực vật", "tơ tổng hợp", "tơ thiên nhiên có nguồn gốc động vật", "tơ nhân tạo"], ans: "D" },
+    { sec: "I", q: "Chất nào sau đây không là polime?", opts: ["tinh bột", "thủy tinh hữu cơ", "isopren", "xenlulozơ triaxetat"], ans: "C" },
+    { sec: "I", q: "Polime nào sau đây có dạng phân nhánh?", opts: ["poli(vinyl clorua)", "amilopectin", "polietylen", "poli(metyl metacrylat)"], ans: "B" }
   ]
 };
 </script>
@@ -205,5 +181,6 @@ const EXAM = {
   });
 })();
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
