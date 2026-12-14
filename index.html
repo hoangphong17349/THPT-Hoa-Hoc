@@ -337,6 +337,18 @@
 
     /* Giao diện gọn hơn để các lựa chọn không chiếm quá nhiều chiều cao */
     .wrapper { max-width: 1000px; gap: 1.8rem; }
+    .chapter-picker { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
+    .chapter-picker label { color: var(--gold); font-size: 0.68rem; font-weight: 700; letter-spacing: 2px; }
+    .chapter-picker select {
+      max-width: min(90vw, 360px);
+      padding: 0.65rem 2.4rem 0.65rem 1rem;
+      border: 1px solid rgba(201,168,76,0.45);
+      border-radius: 12px;
+      background: #13100a;
+      color: var(--ink);
+      font: 600 0.9rem 'DM Sans', sans-serif;
+      cursor: pointer;
+    }
     .cards {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1rem;
@@ -394,6 +406,14 @@
 <body>
 
 <div class="wrapper">
+
+  <div class="chapter-picker">
+    <label for="chapterSelect">CHỌN CHƯƠNG</label>
+    <select id="chapterSelect" aria-label="Chọn chương Hóa học">
+      <option value="4">Chương 4 — Polime, cao su, tơ sợi</option>
+      <option value="5">Chương 5 — Thế điện cực, pin Galvani</option>
+    </select>
+  </div>
 
   <div class="hero">
     <h1>
@@ -485,6 +505,16 @@
 
 <script src="exam-loader.js"></script>
 <script>
+  const chapterParams = new URLSearchParams(window.location.search);
+  const selectedChapter = chapterParams.get('chuong') === '5' ? '5' : '4';
+  const chapterSelect = document.getElementById('chapterSelect');
+  chapterSelect.value = selectedChapter;
+  chapterSelect.addEventListener('change', function () {
+    window.location.search = '?chuong=' + this.value;
+  });
+  document.querySelectorAll('.cards > a').forEach(function (link) {
+    link.href += '?chuong=' + selectedChapter;
+  });
   ExamLoader.load().then(ExamLoader.fill).catch(ExamLoader.fail);
 </script>
 

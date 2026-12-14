@@ -11,7 +11,8 @@
 (function (global) {
   'use strict';
 
-  var EXAM_FILE = 'de-kiem-tra.html';   // tên file đề (cùng thư mục)
+  var selectedChapter = new URLSearchParams(global.location.search).get('chuong');
+  var EXAM_FILE = selectedChapter === '5' ? 'de-kiem-tra-chuong-5.html' : 'de-kiem-tra.html';
   var TIMEOUT_MS = 6000;
   var LETTERS = ['A', 'B', 'C', 'D'];
   var DEFAULT_RANDOM = 10;              // số câu của chế độ ngẫu nhiên
@@ -133,7 +134,7 @@
         topics: topics,
         topicsLower: joinList(topics.map(function (t) { return t.toLowerCase(); }), ' và '),
         topicsTitle: joinList(topics.map(cap), ' & '),
-        subtitle: total + ' câu hỏi' + (topics.length ? ' \u00A0·\u00A0 ' + joinList(topics.map(cap), ' & ') : ''),
+        subtitle: (grade ? grade + ' \u00A0·\u00A0 ' : '') + total + ' câu hỏi' + (topics.length ? ' \u00A0·\u00A0 ' + joinList(topics.map(cap), ' & ') : ''),
         intro: 'Luyện tập ' + (topics.length ? joinList(topics.map(function (t) { return t.toLowerCase(); }), ' và ') + ' ' : '') +
                'với ' + total + ' câu hỏi được biên soạn kỹ lưỡng.',
         minutes: minutes,
