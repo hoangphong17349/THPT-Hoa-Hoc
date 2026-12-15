@@ -1,6 +1,6 @@
 /* ============================================================
    exam-loader.js — bộ nạp đề dùng chung cho mọi trang giao diện.
-   KHÔNG cần sửa file này khi thay đề: chỉ sửa "de-kiem-tra.html".
+   Mỗi chương/mục học có file đề riêng; bộ nạp chọn file theo tham số URL.
 
    Cách hoạt động: trang giao diện mở file đề trong một khung ẩn,
    file đề gửi dữ liệu về qua postMessage, rồi bộ nạp kiểm tra và
@@ -12,7 +12,8 @@
   'use strict';
 
   var selectedChapter = new URLSearchParams(global.location.search).get('chuong');
-  var EXAM_FILE = selectedChapter === '5' ? 'de-kiem-tra-chuong-5.html' : 'de-kiem-tra.html';
+  var EXAM_FILE = selectedChapter === 'hki' ? 'de-on-tap-hki.html' :
+                  selectedChapter === '5' ? 'de-kiem-tra-chuong-5.html' : 'de-kiem-tra.html';
   var TIMEOUT_MS = 6000;
   var LETTERS = ['A', 'B', 'C', 'D'];
   var DEFAULT_RANDOM = 10;              // số câu của chế độ ngẫu nhiên

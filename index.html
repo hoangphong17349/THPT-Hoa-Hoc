@@ -412,6 +412,7 @@
     <select id="chapterSelect" aria-label="Chọn chương Hóa học">
       <option value="4">Chương 4 — Polime, cao su, tơ sợi</option>
       <option value="5">Chương 5 — Thế điện cực, pin Galvani</option>
+      <option value="hki">Ôn tập HKI — Tổng hợp (riêng)</option>
     </select>
   </div>
 
@@ -506,7 +507,8 @@
 <script src="exam-loader.js"></script>
 <script>
   const chapterParams = new URLSearchParams(window.location.search);
-  const selectedChapter = chapterParams.get('chuong') === '5' ? '5' : '4';
+  const requestedChapter = chapterParams.get('chuong');
+  const selectedChapter = requestedChapter === '5' || requestedChapter === 'hki' ? requestedChapter : '4';
   const chapterSelect = document.getElementById('chapterSelect');
   chapterSelect.value = selectedChapter;
   chapterSelect.addEventListener('change', function () {
